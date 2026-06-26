@@ -35,7 +35,7 @@ public class MemberRegisterServiceImpl implements MemberRegisterService {
         member.setUsername(request.username);
         member.setName(request.name);
 
-        // ※本当はハッシュ化するべき
+        
         member.setPasswordHash(request.password);
 
         member.setEmail(request.email);
