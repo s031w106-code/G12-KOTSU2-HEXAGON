@@ -3,7 +3,7 @@ import requests
 
 def getWeatherInfo():
 
-    url = "https://www.jma.go.jp/bosai/forecast/data/forecast/040000.json"
+    url = "https://www.jma.go.jp/bosai/forecast/data/forecast/030000.json"
 
     response = requests.get(url)
 
