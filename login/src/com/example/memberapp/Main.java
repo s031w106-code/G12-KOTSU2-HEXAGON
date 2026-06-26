@@ -27,7 +27,7 @@ public class Main {
         req2.username = "tanaka";
         req2.name = "太郎";
         req2.password = "1234";
-        req2.email = "tanaka@test.com";
+        req2.email = "taro@test.com";
 
         CommonResult result2 = service.register(req2);
 
