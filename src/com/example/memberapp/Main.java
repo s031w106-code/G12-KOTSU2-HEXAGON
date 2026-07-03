@@ -24,8 +24,8 @@ public class Main {
         System.out.println(result.message);
 
         MemberRegisterRequest req2 = new MemberRegisterRequest();
-        req2.username = "tanaka";
-        req2.name = "太郎";
+        req2.username = "yuto";
+        req2.name = "悠人";
         req2.password = "1234";
         req2.email = "taro@test.com";
 
