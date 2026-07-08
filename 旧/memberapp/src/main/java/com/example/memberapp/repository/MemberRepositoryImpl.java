@@ -11,11 +11,15 @@ import com.example.memberapp.dto.MemberSearchCondition;
 @Repository
 public class MemberRepositoryImpl implements MemberRepository {
 
-    private final String url = "jdbc:sqlite:./database/member_info.db";
+    private final String url = "jdbc:sqlite:../database/member_info.db";
 
 
     @Override
     public Member findByUsername(String username) {
+
+         System.out.println("DB URL = " + url);
+        System.out.println("username = " + username);
+
 
         String sql = "SELECT * FROM member WHERE username=?";
 
