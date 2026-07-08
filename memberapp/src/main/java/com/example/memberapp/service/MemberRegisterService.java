@@ -37,7 +37,7 @@ public class MemberRegisterService {
         member.setName(request.getName());
         member.setPasswordHash(request.getPassword());
         member.setEmail(request.getEmail());
-        member.setRole(Role.user);
+        member.setRole(Role.MEMBER);
         member.setStatus(MemberStatus.ACTIVE);
 
         // 会員情報を保存する
