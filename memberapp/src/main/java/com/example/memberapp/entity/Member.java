@@ -6,21 +6,21 @@ import com.example.memberapp.enumtype.Role;
 // 会員情報を管理するエンティティ
 public class Member {
 
-    private Long memberId;
-    private String username;
-    private String name;
-    private String passwordHash;
-    private String email;
-    private Role role;
-    private MemberStatus status;
+    private Long member_id;        // 会員ID
+    private String username;       // ユーザ名
+    private String name;           // 氏名
+    private String password_hash;  // パスワードハッシュ
+    private String email;          // メールアドレス
+    private Role role;             // 権限
+    private MemberStatus status;   // 会員状態
 
     // デフォルトコンストラクタ
     public Member() {}
 
     // 会員IDを取得する
-    public Long getMemberId() { return memberId; }
+    public Long getMember_id() { return member_id; }
     // 会員IDを設定する
-    public void setMemberId(Long memberId) { this.memberId = memberId; }
+    public void setMember_id(Long member_id) { this.member_id = member_id; }
 
     // ユーザ名を取得する
     public String getUsername() { return username; }
@@ -33,9 +33,9 @@ public class Member {
     public void setName(String name) { this.name = name; }
 
     // パスワードハッシュを取得する
-    public String getPasswordHash() { return passwordHash; }
+    public String getPassword_hash() { return password_hash; }
     // パスワードハッシュを設定する
-    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+    public void setPassword_hash(String password_hash) { this.password_hash = password_hash; }
 
     // メールアドレスを取得する
     public String getEmail() { return email; }

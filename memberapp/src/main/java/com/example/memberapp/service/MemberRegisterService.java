@@ -35,7 +35,7 @@ public class MemberRegisterService {
         Member member = new Member();
         member.setUsername(request.getUsername());
         member.setName(request.getName());
-        member.setPasswordHash(request.getPassword());
+        member.setPassword_hash(request.getPassword());
         member.setEmail(request.getEmail());
         member.setRole(Role.MEMBER);
         member.setStatus(MemberStatus.ACTIVE);

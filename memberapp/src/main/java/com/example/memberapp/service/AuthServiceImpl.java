@@ -27,13 +27,13 @@ public class AuthServiceImpl implements AuthService {
         }
 
         // パスワードが一致するか確認する
-        if (!member.getPasswordHash().equals(password)) {
+        if (!member.getPassword_hash().equals(password)) {
             return new AuthResult(false, "パスワードが違います", null);
         }
 
         // 会員情報をDTOへ変換する
         MemberViewDTO dto = new MemberViewDTO(
-                member.getMemberId(),
+                member.getMember_id(),
                 member.getName(),
                 member.getEmail(),
                 member.getRole(),
