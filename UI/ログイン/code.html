@@ -1,0 +1,280 @@
+P<!DOCTYPE html><html class="light" lang="ja"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>ログイン | ゆきごえ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#2c1600",
+                    "on-primary-container": "#8690ee",
+                    "outline": "#767683",
+                    "tertiary-fixed-dim": "#ffb870",
+                    "outline-variant": "#c6c5d4",
+                    "surface-tint": "#4c56af",
+                    "tertiary-fixed": "#ffdcbe",
+                    "surface-variant": "#e0e3e6",
+                    "surface-container-high": "#e6e8eb",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#693c00",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#e0e0ff",
+                    "surface-container-low": "#f2f4f7",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#dc8200",
+                    "inverse-on-surface": "#eff1f4",
+                    "surface-dim": "#d8dadd",
+                    "on-secondary-fixed-variant": "#3b4951",
+                    "secondary-fixed": "#d6e5ef",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "secondary-container": "#d3e2ed",
+                    "on-secondary-container": "#56656e",
+                    "on-primary": "#ffffff",
+                    "primary": "#000666",
+                    "on-surface-variant": "#454652",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary-fixed": "#0f1d25",
+                    "on-background": "#191c1e",
+                    "on-primary-fixed-variant": "#343d96",
+                    "surface-bright": "#f7f9fc",
+                    "secondary": "#526069",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#2c1600",
+                    "surface-container-highest": "#e0e3e6",
+                    "surface-container": "#eceef1",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#000767",
+                    "background": "#f7f9fc",
+                    "primary-container": "#1a237e",
+                    "secondary-fixed-dim": "#bac9d3",
+                    "surface": "#f7f9fc",
+                    "tertiary-container": "#492800",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#bdc2ff",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "unit": "4px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "gutter-mobile": "12px"
+            },
+            "fontFamily": {
+                    "label-md": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-sm": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fc;
+            font-family: 'Hanken Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+        .hexagon-bg {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .winter-gradient {
+            background: linear-gradient(180deg, #E3F2FD 0%, #F7F9FC 100%);
+        }
+        .hex-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l25.98 15v30L30 60 4.02 45V15z' fill-opacity='0.03' fill='%23000666' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen winter-gradient flex flex-col items-center justify-center p-margin-mobile relative">
+<!-- Background Texture -->
+<div class="fixed inset-0 hex-pattern opacity-50 pointer-events-none"></div>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-[400px] z-10 flex flex-col items-center">
+<!-- Header / Logo Section -->
+<header class="mb-xl text-center"><a href="{{DATA:SCREEN:SCREEN_19}}" class="flex flex-col items-center gap-sm mb-md hover:opacity-80 transition-opacity">
+<div class="w-16 h-16 bg-primary hexagon-bg flex items-center justify-center shadow-lg transform hover:rotate-12 transition-transform duration-500">
+<span class="material-symbols-outlined text-surface text-[32px]" data-icon="hexagon">hexagon</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">ゆきごえ</h1>
+</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant">冬の道に、確かな安心と信頼を。</p></header>
+<!-- Login Card -->
+<section class="w-full bg-surface-container-lowest rounded-xl p-lg border border-outline-variant/30 shadow-sm">
+<form class="space-y-lg" id="loginForm">
+<!-- Username Field -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant px-xs" for="username">ユーザー名（メールアドレス）</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="mail">mail</span>
+<input class="w-full h-12 pl-11 pr-md bg-surface border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none focus:border-2 focus:border-primary transition-all placeholder:text-outline-variant" id="username" placeholder="example@yukigoe.jp" required="" type="email">
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant px-xs" for="password">パスワード</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="lock">lock</span>
+<input class="w-full h-12 pl-11 pr-md bg-surface border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none focus:border-2 focus:border-primary transition-all placeholder:text-outline-variant" id="password" placeholder="••••••••" required="" type="password">
+</div>
+</div>
+<!-- Remember Me / Terms -->
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">ログイン状態を保持</span>
+</label>
+</div>
+<!-- Login Button -->
+<a id="loginButton"
+   href="#"
+   class="w-full h-14 bg-primary text-surface font-headline-sm text-headline-sm rounded-lg hover:bg-primary-container active:scale-95 transition-all duration-200 flex items-center justify-center gap-sm shadow-md">
+    ログイン
+    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</form>
+</section>
+<!-- Secondary Actions -->
+<footer class="mt-lg w-full flex flex-col items-center gap-md">
+<a class="font-label-md text-label-md text-primary-container hover:underline underline-offset-4 flex items-center gap-xs" href="../新規会員登録/code.html">
+                新規会員登録はこちら
+                <span class="material-symbols-outlined text-[16px]" data-icon="open_in_new">open_in_new</span>
+</a>
+<div class="h-px w-12 bg-outline-variant/50"></div>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="javascript:alert('パスワード再設定機能は現在準備中です。')">
+                パスワードを忘れた場合
+            </a>
+</footer>
+</main>
+<!-- Decorative Winter Image (Subtle Background Element) -->
+<div class="fixed bottom-0 right-0 -z-0 w-full md:w-1/2 h-1/3 opacity-20 pointer-events-none overflow-hidden">
+<img class="w-full h-full object-cover grayscale blur-sm" data-alt="A serene and minimalist winter landscape featuring a perfectly straight road disappearing into a soft white horizon of fresh snow. The lighting is crisp and bright, reflecting a cold but clear morning with a high-key light-mode aesthetic. The composition is clean and systematic, echoing a modern corporate design language with a subtle palette of ice blues and pristine whites. The overall mood is vigilant, calm, and professional, suggesting safety and systematic road management in harsh winter conditions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3O-7idgSgD4xRMegwvJldpEIN0TbblzyebK1lkAFe2aXc2Hr5GJFlTQJuYl8WmqzzjxuSv_GnlWo1U0TqvkzmHptGtMQgR6Sf1huNDT16WayJaS5rtPG_L4-OH2joG3RFYCpH4KFsqPd3RlxFmg_X8k3FMWfrPzBLqYhzpZxVql1zsNhKynk5_saLH9QhiU_TCrWCR1n_ueiRaMPdMc3iKk-A2UTR-pfq4po-gOCAShmQ2AnVarswQainVlEJf9q6jO2Hf5N6phAE">
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalContent = btn.innerHTML;
+            
+            // Loading state micro-interaction
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> 認証中...';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span> 完了';
+                btn.classList.replace('bg-primary', 'bg-tertiary-container');
+                setTimeout(() => {
+                    alert('ログイン情報の確認が完了しました（デモ）');
+                    btn.disabled = false;
+                    btn.innerHTML = originalContent;
+                    btn.classList.replace('bg-tertiary-container', 'bg-primary');
+                }, 1000);
+            }, 1500);
+        });
+
+        // Simple floating hex effect
+        function createHex() {
+            const hex = document.createElement('div');
+            hex.className = 'fixed hexagon-bg bg-primary/5 pointer-events-none -z-0 transition-all duration-[10000ms]';
+            const size = Math.random() * 100 + 50;
+            hex.style.width = `${size}px`;
+            hex.style.height = `${size}px`;
+            hex.style.left = `${Math.random() * 100}vw`;
+            hex.style.top = `${Math.random() * 100}vh`;
+            hex.style.transform = `rotate(${Math.random() * 360}deg) scale(0)`;
+            document.body.appendChild(hex);
+
+            setTimeout(() => {
+                hex.style.transform = `rotate(${Math.random() * 360}deg) scale(1)`;
+                hex.style.opacity = '0.1';
+            }, 100);
+
+            setTimeout(() => {
+                hex.style.opacity = '0';
+                setTimeout(() => hex.remove(), 10000);
+            }, 15000);
+        }
+
+        setInterval(createHex, 5000);
+        createHex();
+    </script>
+
+
+<div class="fixed hexagon-bg bg-primary/5 pointer-events-none -z-0 transition-all duration-[10000ms]" style="width: 106.478px; height: 106.478px; left: 95.573vw; top: 34.3992vh; transform: rotate(108.719deg) scale(1); opacity: 0;"></div><div class="fixed hexagon-bg bg-primary/5 pointer-events-none -z-0 transition-all duration-[10000ms]" style="width: 109.125px; height: 109.125px; left: 5.60614vw; top: 38.5431vh; transform: rotate(51.2136deg) scale(1); opacity: 0;"></div><div class="fixed hexagon-bg bg-primary/5 pointer-events-none -z-0 transition-all duration-[10000ms]" style="width: 126.661px; height: 126.661px; left: 32.5953vw; top: 92.1157vh; transform: rotate(80.6123deg) scale(1); opacity: 0.1;"></div><div class="fixed hexagon-bg bg-primary/5 pointer-events-none -z-0 transition-all duration-[10000ms]" style="width: 103.055px; height: 103.055px; left: 10.3985vw; top: 88.0018vh; transform: rotate(145.511deg) scale(1); opacity: 0.1;"></div><div class="fixed hexagon-bg bg-primary/5 pointer-events-none -z-0 transition-all duration-[10000ms]" style="width: 93.6964px; height: 93.6964px; left: 71.1037vw; top: 61.6715vh; transform: rotate(204.745deg) scale(1); opacity: 0.1;"></div>
+<script>
+document.getElementById("loginButton").addEventListener("click", async function(event) {
+
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    try {
+        const response = await fetch("http://localhost:8080/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            window.location.href = "../ロード/code.html";
+        } else {
+            window.location.href = "../ログインミス/code.html";
+}
+
+    } catch (e) {
+        alert("サーバーに接続できません。");
+        console.error(e);
+    }
+});
+</script>
+</body></html>
