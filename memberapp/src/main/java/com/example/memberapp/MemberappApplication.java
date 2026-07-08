@@ -12,4 +12,8 @@ public class MemberappApplication {
 
 }
 
+<<<<<<< HEAD
 //ふうま
+=======
+//test
+>>>>>>> e501ce388621936bf79e8d9c5c1cd0d673f15d4f
