@@ -1,140 +1,171 @@
 package com.example.memberapp.repository;
 
-import com.example.memberapp.dto.MemberSearchCondition;
-import com.example.memberapp.entity.Member;
-import com.example.memberapp.enumtype.MemberStatus;
-import com.example.memberapp.enumtype.Role;
-import org.springframework.jdbc.core.JdbcTemplate;
+import java.sql.*;
+import java.util.*;
+
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import com.example.memberapp.entity.Member;
+import com.example.memberapp.dto.MemberSearchCondition;
 
 @Repository
 public class MemberRepositoryImpl implements MemberRepository {
 
-    private final JdbcTemplate jdbcTemplate;
+    private final String url = "jdbc:sqlite:../database/member_info.db";
 
-    public MemberRepositoryImpl(JdbcTemplate jdbcTemplate) {
-        this.jdbcTemplate = jdbcTemplate;
-    }
 
+    @Override
     public Member findByUsername(String username) {
 
-        List<Member> list = jdbcTemplate.query(
-                "SELECT * FROM member WHERE username = ?",
-                (rs, rowNum) -> {
+         System.out.println("DB URL = " + url);
+        System.out.println("username = " + username);
 
-                    Member m = new Member();
 
-                    m.setMemberId(rs.getLong("member_id"));
-                    m.setUsername(rs.getString("username"));
-                    m.setName(rs.getString("name"));
-                    m.setPasswordHash(rs.getString("password_hash"));
-                    m.setEmail(rs.getString("email"));
-                    m.setRole(Role.valueOf(rs.getString("role")));
-                    m.setStatus(MemberStatus.valueOf(rs.getString("status")));
+        String sql = "SELECT * FROM member WHERE username=?";
 
-                    return m;
-                },
-                username
-        );
+        try(
+            Connection con = DriverManager.getConnection(url);
+            PreparedStatement ps = con.prepareStatement(sql)
+        ){
 
-        return list.isEmpty() ? null : list.get(0);
+            ps.setString(1, username);
+
+            ResultSet rs = ps.executeQuery();
+
+            if(rs.next()){
+
+                Member member = new Member();
+
+                member.setMember_id(rs.getLong("member_id"));
+                member.setUsername(rs.getString("username"));
+                member.setName(rs.getString("name"));
+                member.setPassword_hash(rs.getString("password_hash"));
+                member.setEmail(rs.getString("email"));
+
+                return member;
+            }
+
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+
+        return null;
     }
 
+
+    @Override
     public Member findById(Long id) {
 
-        List<Member> list = jdbcTemplate.query(
-                "SELECT * FROM member WHERE member_id=?",
-                (rs, rowNum) -> {
+        String sql = "SELECT * FROM member WHERE member_id=?";
 
-                    Member m = new Member();
+        try(
+            Connection con = DriverManager.getConnection(url);
+            PreparedStatement ps = con.prepareStatement(sql)
+        ){
 
-                    m.setMemberId(rs.getLong("member_id"));
-                    m.setUsername(rs.getString("username"));
-                    m.setName(rs.getString("name"));
-                    m.setPasswordHash(rs.getString("password_hash"));
-                    m.setEmail(rs.getString("email"));
-                    m.setRole(Role.valueOf(rs.getString("role")));
-                    m.setStatus(MemberStatus.valueOf(rs.getString("status")));
+            ps.setLong(1,id);
 
-                    return m;
-                },
-                id
-        );
+            ResultSet rs = ps.executeQuery();
 
-        return list.isEmpty() ? null : list.get(0);
+            if(rs.next()){
+
+                Member member = new Member();
+
+                member.setMember_id(rs.getLong("member_id"));
+                member.setUsername(rs.getString("username"));
+                member.setName(rs.getString("name"));
+                member.setPassword_hash(rs.getString("password_hash"));
+                member.setEmail(rs.getString("email"));
+
+                return member;
+            }
+
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+
+        return null;
     }
 
-  
+
+    @Override
     public void save(Member member) {
 
-        if (member.getMemberId() == null) {
+        String sql =
+        "INSERT INTO member(username,name,password_hash,email,role,status) VALUES(?,?,?,?,?,?)";
 
-            jdbcTemplate.update(
-                    """
-                    INSERT INTO member
-                    (username,name,password_hash,email,role,status)
-                    VALUES (?,?,?,?,?,?)
-                    """,
-                    member.getUsername(),
-                    member.getName(),
-                    member.getPasswordHash(),
-                    member.getEmail(),
-                    member.getRole().name(),
-                    member.getStatus().name()
-            );
 
-        } else {
+        try(
+            Connection con = DriverManager.getConnection(url);
+            PreparedStatement ps = con.prepareStatement(sql)
+        ){
 
-            jdbcTemplate.update(
-                    """
-                    UPDATE member
-                    SET username=?,
-                        name=?,
-                        password_hash=?,
-                        email=?,
-                        role=?,
-                        status=?
-                    WHERE member_id=?
-                    """,
-                    member.getUsername(),
-                    member.getName(),
-                    member.getPasswordHash(),
-                    member.getEmail(),
-                    member.getRole().name(),
-                    member.getStatus().name(),
-                    member.getMemberId()
-            );
+            ps.setString(1, member.getUsername());
+            ps.setString(2, member.getName());
+            ps.setString(3, member.getPassword_hash());
+            ps.setString(4, member.getEmail());
+            ps.setString(5, member.getRole().name());     // Enum → TEXT
+            ps.setString(6, member.getStatus().name());   // Enum → TEXT
+
+            ps.executeUpdate();
+
+        }catch(Exception e){
+            e.printStackTrace();
         }
     }
 
+
+    @Override
     public void delete(Long id) {
 
-        jdbcTemplate.update(
-                "DELETE FROM member WHERE member_id=?",
-                id
-        );
+        String sql =
+        "DELETE FROM member WHERE member_id=?";
+
+
+        try(
+            Connection con = DriverManager.getConnection(url);
+            PreparedStatement ps = con.prepareStatement(sql)
+        ){
+
+            ps.setLong(1,id);
+            ps.executeUpdate();
+
+        }catch(Exception e){
+            e.printStackTrace();
+        }
     }
 
+
+    @Override
     public List<Member> search(MemberSearchCondition condition) {
 
-        return jdbcTemplate.query(
-                "SELECT * FROM member",
-                (rs, rowNum) -> {
+        List<Member> list = new ArrayList<>();
 
-                    Member m = new Member();
+        String sql = "SELECT * FROM member";
 
-                    m.setMemberId(rs.getLong("member_id"));
-                    m.setUsername(rs.getString("username"));
-                    m.setName(rs.getString("name"));
-                    m.setPasswordHash(rs.getString("password_hash"));
-                    m.setEmail(rs.getString("email"));
-                    m.setRole(Role.valueOf(rs.getString("role")));
-                    m.setStatus(MemberStatus.valueOf(rs.getString("status")));
 
-                    return m;
-                }
-        );
+        try(
+            Connection con = DriverManager.getConnection(url);
+            PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()
+        ){
+
+            while(rs.next()){
+
+                Member member = new Member();
+
+                member.setMember_id(rs.getLong("member_id"));
+                member.setUsername(rs.getString("username"));
+                member.setName(rs.getString("name"));
+                member.setEmail(rs.getString("email"));
+
+                list.add(member);
+            }
+
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+
+        return list;
     }
 }

@@ -3,44 +3,59 @@ package com.example.memberapp.service;
 import com.example.memberapp.dto.AuthResult;
 import com.example.memberapp.entity.Member;
 import com.example.memberapp.repository.MemberRepository;
-import com.example.memberapp.dto.MemberViewDTO;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+
 import org.springframework.stereotype.Service;
 
 @Service
 public class AuthServiceImpl implements AuthService {
 
-    private final MemberRepository repository;
+    private final MemberRepository memberRepository;
 
-    public AuthServiceImpl(MemberRepository repository) {
-        this.repository = repository;
+    public AuthServiceImpl(MemberRepository memberRepository) {
+        this.memberRepository = memberRepository;
     }
 
+    // ログイン認証を行う
     @Override
     public AuthResult authenticate(String username, String password) {
 
-        // ユーザ名から会員情報を取得する
-        Member member = repository.findByUsername(username);
+        // ユーザ名で会員情報を検索する
+        Member member = memberRepository.findByUsername(username);
 
-        // 会員が存在するか確認する
-        if (member == null) {
-            return new AuthResult(false, "ユーザが存在しません", null);
+        // 会員が存在しない場合
+        if(member == null){
+            return new AuthResult(false, "ユーザ名が正しくありません", null);
         }
 
-        // パスワードが一致するか確認する
-        if (!member.getPasswordHash().equals(password)) {
-            return new AuthResult(false, "パスワードが違います", null);
+        // 入力されたパスワードをハッシュ化する
+        String inputHash = hashPassword(password);
+
+        // パスワードが一致しない場合
+        if(!inputHash.equals(member.getPassword_hash())){
+            return new AuthResult(false, "パスワードが正しくありません", null);
         }
 
-        // 会員情報をDTOへ変換する
-        MemberViewDTO dto = new MemberViewDTO(
-                member.getMemberId(),
-                member.getName(),
-                member.getEmail(),
-                member.getRole(),
-                member.getStatus()
-        );
+        // ログイン成功
+        return new AuthResult(true, "ログイン成功", null);
+    }
 
-        // 認証結果を返す
-        return new AuthResult(true, "ログイン成功", dto);
+    // パスワードをSHA-256でハッシュ化する
+    private String hashPassword(String password){
+        try{
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] bytes = md.digest(password.getBytes(StandardCharsets.UTF_8));
+
+            StringBuilder sb = new StringBuilder();
+            for(byte b : bytes){
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+
+        }catch(Exception e){
+            throw new RuntimeException(e);
+        }
     }
 }

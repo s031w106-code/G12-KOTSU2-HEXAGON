@@ -1,6 +1,4 @@
-package com.example.memberapp.service;
-
-import org.springframework.stereotype.Service;
+/*package com.example.memberapp.service;
 
 import com.example.memberapp.dto.CommonResult;
 import com.example.memberapp.dto.MemberRegisterRequest;
@@ -10,7 +8,6 @@ import com.example.memberapp.enumtype.Role;
 import com.example.memberapp.repository.MemberRepository;
 
 
-@Service
 public class MemberRegisterServiceImpl implements MemberRegisterService {
 
     private final MemberRepository repository;
@@ -38,14 +35,18 @@ public class MemberRegisterServiceImpl implements MemberRegisterService {
         Member member = new Member();
         member.setUsername(request.username);
         member.setName(request.name);
-        member.setPasswordHash(request.password);
-        member.setEmail(request.email);
 
-        member.setRole(Role.MEMBER); 
+        
+        member.setPasswordHash(request.password);
+
+        member.setEmail(request.email);
+        member.setRole(Role.MEMBER);
         member.setStatus(MemberStatus.ACTIVE);
 
+        // 保存
         repository.save(member);
 
         return new CommonResult(true, "会員登録成功");
     }
 }
+*/
