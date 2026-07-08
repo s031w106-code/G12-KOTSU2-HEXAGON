@@ -1,4 +1,4 @@
-package com.example.memberapp.service;
+/*package com.example.memberapp.service;
 
 import com.example.memberapp.dto.CommonResult;
 import com.example.memberapp.dto.MemberRegisterRequest;
@@ -6,6 +6,7 @@ import com.example.memberapp.entity.Member;
 import com.example.memberapp.enumtype.MemberStatus;
 import com.example.memberapp.enumtype.Role;
 import com.example.memberapp.repository.MemberRepository;
+
 
 public class MemberRegisterServiceImpl implements MemberRegisterService {
 
@@ -48,3 +49,4 @@ public class MemberRegisterServiceImpl implements MemberRegisterService {
         return new CommonResult(true, "会員登録成功");
     }
 }
+*/

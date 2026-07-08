@@ -22,7 +22,7 @@ public class MemberRegisterService {
     // 会員情報を登録する
     public CommonResult register(MemberRegisterRequest request) {
 
-        CommonResult result = new CommonResult();
+        CommonResult result = new CommonResult(false, null);
 
         // 同じユーザ名が存在するか確認する
         if (repository.findByUsername(request.getUsername()) != null) {
@@ -37,7 +37,7 @@ public class MemberRegisterService {
         member.setName(request.getName());
         member.setPasswordHash(request.getPassword());
         member.setEmail(request.getEmail());
-        member.setRole(Role.USER);
+        member.setRole(Role.user);
         member.setStatus(MemberStatus.ACTIVE);
 
         // 会員情報を保存する
