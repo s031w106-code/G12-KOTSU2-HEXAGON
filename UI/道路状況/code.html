@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#2c1600",
+                    "on-primary-container": "#8690ee",
+                    "outline": "#767683",
+                    "tertiary-fixed-dim": "#ffb870",
+                    "outline-variant": "#c6c5d4",
+                    "surface-tint": "#4c56af",
+                    "tertiary-fixed": "#ffdcbe",
+                    "surface-variant": "#e0e3e6",
+                    "surface-container-high": "#e6e8eb",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#693c00",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#e0e0ff",
+                    "surface-container-low": "#f2f4f7",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#dc8200",
+                    "inverse-on-surface": "#eff1f4",
+                    "surface-dim": "#d8dadd",
+                    "on-secondary-fixed-variant": "#3b4951",
+                    "secondary-fixed": "#d6e5ef",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "secondary-container": "#d3e2ed",
+                    "on-secondary-container": "#56656e",
+                    "on-primary": "#ffffff",
+                    "primary": "#000666",
+                    "on-surface-variant": "#454652",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary-fixed": "#0f1d25",
+                    "on-background": "#191c1e",
+                    "on-primary-fixed-variant": "#343d96",
+                    "surface-bright": "#f7f9fc",
+                    "secondary": "#526069",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#2c1600",
+                    "surface-container-highest": "#e0e3e6",
+                    "surface-container": "#eceef1",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#000767",
+                    "background": "#f7f9fc",
+                    "primary-container": "#1a237e",
+                    "secondary-fixed-dim": "#bac9d3",
+                    "surface": "#f7f9fc",
+                    "tertiary-container": "#492800",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#bdc2ff",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "unit": "4px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "gutter-mobile": "12px"
+            },
+            "fontFamily": {
+                    "label-md": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-sm": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* 下部メニュー分を除いて地図を表示する */
+        #map {
+            width:100%;
+            height:calc(100vh - 80px);
+        }
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+        .map-bg {
+            background-image: radial-gradient(#c6c5d4 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+        .hex-clip {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        }
+        .hex-border {
+            filter: drop-shadow(0 0 1px #454652);
+        }
+        .morioka-map-layer {
+            background-color: #f7f9fc;
+            background-image: 
+                linear-gradient(90deg, transparent 48%, #d3e2ed 48%, #d3e2ed 52%, transparent 52%),
+                linear-gradient(0deg, transparent 20%, #d3e2ed 20%, #d3e2ed 23%, transparent 23%),
+                linear-gradient(90deg, transparent 15%, #e0e3e6 15%, #e0e3e6 16%, transparent 16%),
+                linear-gradient(90deg, transparent 75%, #e0e3e6 75%, #e0e3e6 76%, transparent 76%),
+                linear-gradient(0deg, transparent 45%, #e0e3e6 45%, #e0e3e6 46%, transparent 46%),
+                linear-gradient(0deg, transparent 85%, #e0e3e6 85%, #e0e3e6 86%, transparent 86%);
+            background-size: 400px 400px;
+        }
+        .morioka-landscape::before {
+            content: '';
+            position: absolute;
+            top: 40%;
+            left: 0;
+            width: 100%;
+            height: 15%;
+            background: #e0e0ff;
+            opacity: 0.3;
+            transform: skewY(-5deg);
+        }
+        .morioka-landscape::after {
+            content: '';
+            position: absolute;
+            top: 55%;
+            left: 45%;
+            width: 120px;
+            height: 100px;
+            background: #d8dadd;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            opacity: 0.4;
+        }
+       /* Leaflet地図全体の表示領域 */
+        #map-container {
+            width:100%;
+            height:calc(100vh - 80px);
+            position:relative;
+        }
+        /* Leaflet地図を親要素いっぱいに表示する */
+        #map {
+            width:100%;
+            height:600px;
+        }
+        #map-container:active {
+            cursor: grabbing;
+        }
+        #map-container.panning {
+            transition: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant dark:border-outline flex items-center justify-between px-margin-mobile h-14 w-full z-30">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="hexagon">hexagon</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">ゆきごえ</h1>
+</div>
+<a class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors duration-200 ease-in-out" href="{{DATA:SCREEN:SCREEN_24}}"><span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span></a>
+</header>
+<!-- Interactive Map Container -->
+<div class="morioka-map-layer morioka-landscape" id="map-container">
+<!-- Interactive Map Container -->
+<div class="morioka-map-layer morioka-landscape" id="map-container">
+<!-- Leaflet地図を表示する場所 -->
+<div id="map"></div>
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+<!-- Leaflet本体 -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- Leaflet地図を表示する場所 -->
+    <div id="map"></div>
+
+
+</div>
+<!-- LeafletのCSSを読み込む -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+<!-- LeafletのJavaScriptを読み込む -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+</main>
+<!-- BottomNavBar -->
+<!-- 下部メニューを地図より前に表示する -->
+<nav class="fixed bottom-0 left-0 w-full z-[9999] flex justify-around items-center h-20 px-xs pb-safe bg-surface border-t border-outline-variant dark:border-outline rounded-t-xl shadow-lg">
+<!-- 1: マップ (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-95 transition-transform duration-150" href="../道路状況/code.html"><span class="material-symbols-outlined" data-icon="map" style="font-variation-settings: 'FILL' 1;">map</span><span class="font-label-sm text-label-sm">マップ</span></a>
+<!-- 2: 交通情報 -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high active:scale-95 transition-transform duration-150" href="../交通情報/code.html"><span class="material-symbols-outlined" data-icon="traffic">traffic</span><span class="font-label-sm text-label-sm">交通情報</span></a>
+<!-- 3: 通知 -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high active:scale-95 transition-transform duration-150 relative" href="../通知一覧/code.html"><span class="material-symbols-outlined" data-icon="notifications">notifications</span><span class="font-label-sm text-label-sm">通知</span><div class="absolute top-1 right-5 w-2 h-2 bg-error rounded-full"></div></a>
+<!-- 4: マイページ -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high active:scale-95 transition-transform duration-150" href="../マイページ/code.html"><span class="material-symbols-outlined" data-icon="person">person</span><span class="font-label-sm text-label-sm">マイページ</span></a>
+</nav>
+<script>
+
+
+// HTML読み込み後に地図処理を開始する
+document.addEventListener("DOMContentLoaded", function(){
+
+
+    // Leaflet地図を作成する
+    const map = L.map('map');
+
+    // 道路情報を取得する
+fetch("http://localhost:8080/road")
+
+
+// JSON形式へ変換する
+.then(response => response.json())
+
+
+// 道路情報を地図に表示する
+.then(data => {
+
+
+    // 道路情報を1件ずつ処理する
+    data.forEach(road => {
+
+
+        // 道路位置にマーカーを追加する
+        L.marker([
+            road.latitude,
+            road.longitude
+        ])
+
+        // 地図へ追加する
+        .addTo(map)
+
+
+        // 詳細情報を表示する
+        .bindPopup(
+            road.roadName
+            + "<br>"
+            + "道路状況：確認中"
+        );
+
+
+    });
+
+
+});
+
+    // 盛岡付近を初期表示する
+    map.setView([39.7036, 141.1527], 13);
+
+
+    // 国土地理院地図を表示する
+    L.tileLayer(
+        'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',
+        {
+            // 地図データの出典を表示する
+            attribution: '国土地理院'
+        }
+    ).addTo(map);
+
+
+
+    // 道路情報をSpring Bootから取得する
+    fetch("http://localhost:8080/road")
+
+
+    // 取得したJSONを変換する
+    .then(response => response.json())
+
+
+    // 道路情報を地図上に表示する
+    .then(data => {
+
+
+        // 取得した道路情報を1件ずつ処理する
+        data.forEach(road => {
+
+
+            // 道路位置にマーカーを追加する
+            L.marker([
+                road.latitude,
+                road.longitude
+            ])
+
+
+            // 地図へ追加する
+            .addTo(map)
+
+
+            // クリック時に道路情報を表示する
+            .bindPopup(
+                road.roadName
+                + "<br>"
+                + "道路状況確認"
+            );
+
+
+        });
+
+    })
+
+
+    // 通信エラーを表示する
+    .catch(error => {
+
+        console.error(
+            "道路情報取得エラー:",
+            error
+        );
+
+    });
+
+
+});
+
+</script>
+</script>
+</body></html>
