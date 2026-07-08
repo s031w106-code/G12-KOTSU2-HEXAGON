@@ -5,7 +5,7 @@ import sqlite3
 # ==========================
 # データベース接続
 # ==========================
-conn = sqlite3.connect("G12-KOTSU2-HEXAGON-main/database/road_info.db")
+conn = sqlite3.connect("./database/road_info.db")
 cur = conn.cursor()
 
 # テーブル作成
