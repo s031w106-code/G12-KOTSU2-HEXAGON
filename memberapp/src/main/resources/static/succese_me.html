@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>登録完了 - Yukigoe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#d3e2ed",
+                    "on-secondary-fixed": "#0f1d25",
+                    "surface-tint": "#4c56af",
+                    "secondary": "#526069",
+                    "on-primary-fixed": "#000767",
+                    "on-primary-container": "#8690ee",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#bdc2ff",
+                    "primary": "#000666",
+                    "tertiary-container": "#492800",
+                    "primary-fixed": "#e0e0ff",
+                    "surface-dim": "#d8dadd",
+                    "surface-container-high": "#e6e8eb",
+                    "on-secondary-fixed-variant": "#3b4951",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#ffdcbe",
+                    "on-tertiary-container": "#dc8200",
+                    "surface-variant": "#e0e3e6",
+                    "secondary-fixed-dim": "#bac9d3",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2d3133",
+                    "error-container": "#ffdad6",
+                    "outline": "#767683",
+                    "on-surface-variant": "#454652",
+                    "surface-bright": "#f7f9fc",
+                    "primary-container": "#1a237e",
+                    "on-tertiary-fixed": "#2c1600",
+                    "on-primary": "#ffffff",
+                    "surface": "#f7f9fc",
+                    "secondary-fixed": "#d6e5ef",
+                    "surface-container": "#eceef1",
+                    "surface-container-low": "#f2f4f7",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#56656e",
+                    "surface-container-highest": "#e0e3e6",
+                    "inverse-on-surface": "#eff1f4",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c6c5d4",
+                    "on-error": "#ffffff",
+                    "on-surface": "#191c1e",
+                    "background": "#f7f9fc",
+                    "tertiary-fixed-dim": "#ffb870",
+                    "on-tertiary-fixed-variant": "#693c00",
+                    "on-background": "#191c1e",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "on-primary-fixed-variant": "#343d96",
+                    "tertiary": "#2c1600"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "gutter-mobile": "12px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-sm": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    background-color: #f7f9fc;
+    font-family: "Hanken Grotesk", sans-serif;
+    overflow-x: hidden
+    }
+.hexagon-mask {
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)
+    }
+.hex-bg-pattern {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAf8Dx2ICVlIjSPYBhZ1ckhjCDLEFDEl4JUogeZMZ2xZ30voJpyIeBN6opZtA9hK8o2S1bJ4wphzuNCPlS-EESG0Ypt7vlMVRjkNSvKLqCeVjC7S007lYEcDPfQihEXnRcaTV5ggpMGnCREI96EK-SGeyaG3tu9dktmL1KRYpm7K7y7nBKu6JpQXULGUjgHw3dqpKrW7gXxhSp2KpupeNVJrG5oRaDCe4LorC1b7JhfIbIJvXTe0W0_i2BNizmoz9VCxtC-1Jc_0JGs);
+    opacity: 0.03
+    }
+.fade-in {
+    animation: fadeIn 0.8s ease-out forwards
+    }
+.scale-in {
+    animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards
+    }
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        } to {
+        opacity: 1;
+        transform: translateY(0);
+        }
+    }
+@keyframes scaleIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+        } to {
+        transform: scale(1);
+        opacity: 1;
+        }
+    }</style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col items-center justify-center">
+<!-- Top App Bar (Suppressed for Success Screen journey focus, but placeholder for consistent brand presence) -->
+<header class="w-full top-0 sticky bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile py-sm z-50">
+<div class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2 cursor-pointer" onclick="window.location.href='{{DATA:SCREEN:SCREEN_19}}'">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hexagon</span>ゆきごえ</div>
+<button class="text-on-surface-variant hover:bg-secondary-container transition-colors p-sm rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<main class="flex-grow w-full max-w-md px-margin-mobile flex flex-col items-center justify-center relative">
+<!-- Decorative Background Element -->
+<div class="absolute inset-0 hex-bg-pattern pointer-events-none"></div>
+<!-- Success Visualization -->
+<div class="relative mb-xl scale-in">
+<div class="w-48 h-48 bg-secondary-container hexagon-mask flex items-center justify-center shadow-sm">
+<div class="w-40 h-40 bg-primary hexagon-mask flex items-center justify-center">
+<span class="material-symbols-outlined text-[80px] text-on-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Animated Hexagon Rings -->
+<div class="absolute inset-0 w-48 h-48 border-2 border-primary/20 hexagon-mask animate-pulse"></div>
+<div class="absolute -inset-4 w-56 h-56 border border-primary/10 hexagon-mask rotate-12"></div>
+</div>
+<!-- Text Content -->
+<div class="text-center fade-in space-y-md" style="animation-delay: 0.2s;">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">
+                登録完了
+            </h1>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant">
+                会員登録が完了しました！
+            </p>
+<p class="font-body-md text-body-md text-secondary max-w-[280px] mx-auto">
+                今日から冬道の安全運転をサポートします。
+            </p>
+</div>
+<!-- Secondary Information / Trust Element -->
+
+<!-- Primary Action -->
+<div class="mt-xl w-full fade-in" style="animation-delay: 0.6s;">
+<button class="w-full py-md bg-primary text-on-primary font-headline-sm rounded-full shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-sm" onclick="window.location.href='../道路状況/code.html'">
+                さっそくマップを見る
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="mt-md text-center font-label-md text-label-md text-outline">
+                ID: YK-2024-8842
+            </p>
+</div>
+</main>
+<!-- Bottom Nav Bar (Suppressed for Success Screen as per UX guidelines, but logic present for system integrity) -->
+<!-- We prioritize the "Close-ended" nature of the completion screen -->
+<footer class="w-full py-lg px-margin-mobile flex flex-col items-center gap-sm">
+<div class="h-1 w-32 bg-outline-variant rounded-full mb-md opacity-30"></div>
+<img alt="Snowy Road Landscape" class="w-full h-32 object-cover rounded-xl grayscale opacity-50 contrast-125" data-alt="A cinematic, wide-angle photograph of a pristine, snow-covered highway stretching toward a horizon of jagged, blue-tinted mountains under a clear winter sky. The scene is captured in high-key, soft daylight reflecting off the crystalline snow, maintaining a crisp, modern light-mode aesthetic. The composition is systematic and vast, utilizing a cool color palette of whites, frosty blues, and deep navy shadows, conveying a mood of calm vigilance and reliable safety." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQFywI4N_RSBuiUTSp8gmm93nNqEJSvRyr-_lUCm5nrTiKmMaOO9D6CjLQdSiX0ou-6-HdHLVRX52kUHKWidWFm0irAMobD3r3HtCaHdQOirGhTrzuCtsV2QlnV3gGlHGAEJmip_QA-xvl6gZiXpWZ-42MNoZVAylCsDjQO1GJWdK9KolNTV3zmOAPRQrXu2_NPS3-bEzzg3fB5kRckBssOCB_rsokCiIneVxFwRGN2pToOv6pAz0iWR5RCHVGKzuPGAjTPkrDkcIs">
+</footer>
+<script>
+        // Micro-interaction for the hexagon icon
+        document.addEventListener('DOMContentLoaded', () => {
+            const hex = document.querySelector('.hexagon-mask');
+            hex.addEventListener('mouseover', () => {
+                hex.style.transform = 'scale(1.05) rotate(5deg)';
+                hex.style.transition = 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            });
+            hex.addEventListener('mouseleave', () => {
+                hex.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+    </script>
+
+
+
+
+
+
+</body></html>
