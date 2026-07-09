@@ -4,7 +4,7 @@ import sqlite3
 # ==========================
 # データベース接続
 # ==========================
-conn = sqlite3.connect("weather_info.db")
+conn = sqlite3.connect("G12-KOTSU2-HEXAGON-main/database/weather_info.db")
 cur = conn.cursor()
 
 # テーブル作成

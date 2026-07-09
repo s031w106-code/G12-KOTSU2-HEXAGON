@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>KOTSU² HEXAGON - Loading</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#dc8200",
+                    "surface-bright": "#f7f9fc",
+                    "tertiary-fixed-dim": "#ffb870",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "primary-container": "#1a237e",
+                    "on-secondary-container": "#56656e",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#d3e2ed",
+                    "background": "#f7f9fc",
+                    "outline-variant": "#c6c5d4",
+                    "on-primary-fixed": "#000767",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f2f4f7",
+                    "inverse-surface": "#2d3133",
+                    "inverse-on-surface": "#eff1f4",
+                    "surface-variant": "#e0e3e6",
+                    "on-secondary-fixed": "#0f1d25",
+                    "surface-dim": "#d8dadd",
+                    "tertiary-fixed": "#ffdcbe",
+                    "on-secondary-fixed-variant": "#3b4951",
+                    "tertiary": "#2c1600",
+                    "surface": "#f7f9fc",
+                    "on-surface-variant": "#454652",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#000666",
+                    "tertiary-container": "#492800",
+                    "surface-tint": "#4c56af",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#bdc2ff",
+                    "surface-container": "#eceef1",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#8690ee",
+                    "surface-container-high": "#e6e8eb",
+                    "on-tertiary-fixed-variant": "#693c00",
+                    "primary-fixed": "#e0e0ff",
+                    "error-container": "#ffdad6",
+                    "on-background": "#191c1e",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#2c1600",
+                    "on-surface": "#191c1e",
+                    "secondary-fixed-dim": "#bac9d3",
+                    "secondary-fixed": "#d6e5ef",
+                    "surface-container-highest": "#e0e3e6",
+                    "secondary": "#526069",
+                    "outline": "#767683",
+                    "on-primary-fixed-variant": "#343d96"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "unit": "4px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "gutter-mobile": "12px",
+                    "md": "16px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-sm": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .hexagon-mesh {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='104' viewBox='0 0 60 104' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 17.32v34.64L30 69.28 0 51.96V17.32L30 0z' fill='none' stroke='%23ffffff' stroke-width='0.5' stroke-opacity='0.05'/%3E%3C/svg%3E");
+            background-size: 60px 104px;
+        }
+        
+        @keyframes pulse-logo {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-logo 4s ease-in-out infinite;
+        }
+
+        .shimmer-progress {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-primary overflow-hidden h-screen w-full flex flex-col items-center justify-center font-body-md text-on-primary">
+<!-- Deep Background Layer -->
+<div class="fixed inset-0 bg-gradient-to-br from-[#000666] via-[#1a237e] to-[#000666] z-0"></div>
+<!-- Geometric Pattern Overlay -->
+<div class="fixed inset-0 hexagon-mesh z-10"></div>
+<!-- Atmospheric Particles -->
+<div class="fixed inset-0 z-20 overflow-hidden pointer-events-none" id="particle-container"></div>
+<!-- Main Branding Content -->
+<main class="relative z-30 flex flex-col items-center justify-center px-margin-mobile">
+<!-- Logo Group -->
+<div class="flex flex-col items-center animate-pulse-slow">
+<!-- Hexagon Icon -->
+<div class="w-32 h-32 md:w-40 md:h-40 bg-surface-container-lowest/10 rounded-full flex items-center justify-center relative mb-lg">
+<div class="absolute inset-0 border border-white/20 rounded-full animate-ping opacity-20" style="animation-duration: 3s;"></div>
+<span class="material-symbols-outlined text-[80px] md:text-[100px] text-white" style="font-variation-settings: 'FILL' 1;">hexagon</span>
+</div>
+<!-- Branding Text -->
+<div class="text-center space-y-xs">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-[0.2em] text-white">
+                    ゆきごえ
+                </h1>
+<p class="font-label-sm text-label-sm text-primary-fixed-dim uppercase tracking-[0.4em]">
+                    KOTSU² HEXAGON
+                </p>
+</div>
+</div>
+</main>
+<!-- Footer Loading Indicator -->
+<div class="fixed bottom-24 z-30 flex flex-col items-center w-full px-xl max-w-xs">
+<!-- Progress Bar Container -->
+<div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden mb-md">
+<!-- Dynamic Progress Bar -->
+<div class="h-full bg-primary-fixed-dim w-0 transition-all duration-300 relative" id="progress-bar">
+<div class="absolute inset-0 shimmer-progress"></div>
+</div>
+</div>
+<!-- Loading Text -->
+<div class="flex items-center space-y-xs">
+<span class="font-label-sm text-label-sm text-white/60" id="loading-status">データを読み込んでいます...</span>
+</div>
+</div>
+<!-- Version Info (Subtle) -->
+<div class="fixed bottom-sm z-30 w-full text-center">
+<span class="font-label-sm text-[10px] text-white/20 tracking-widest">SYSTEM V2.0.4 - READY</span>
+</div>
+<!-- Micro-Interactions & Background Logic -->
+<script>
+        // Progress Bar Simulation
+        const bar = document.getElementById('progress-bar');
+        const statusText = document.getElementById('loading-status');
+        const statuses = [
+            'データを読み込んでいます...',
+            '道路状況を確認中...',
+            '降雪予測を同期中...',
+            'マップを準備しています...',
+            '安全な冬道をサポートします'
+        ];
+        
+        let progress = 0;
+        let statusIndex = 0;
+
+        function updateLoading() {
+            if (progress < 100) {
+                // Random incremental steps for organic feel
+                progress += Math.random() * 2;
+                if (progress > 100) progress = 100;
+                bar.style.width = `${progress}%`;
+                
+                // Update text periodically
+                if (Math.floor(progress) % 25 === 0 && progress < 90) {
+                    statusIndex = (statusIndex + 1) % statuses.length;
+                    statusText.innerText = statuses[statusIndex];
+                }
+                
+                requestAnimationFrame(updateLoading);
+            } else {
+                statusText.innerText = '準備完了';
+            }
+        }
+
+        // Particle System for "Snowflakes"
+        const container = document.getElementById('particle-container');
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            
+            const size = Math.random() * 3 + 1;
+            const startX = Math.random() * window.innerWidth;
+            const duration = Math.random() * 5 + 5;
+            const delay = Math.random() * 5;
+            
+            snowflake.style.width = `${size}px`;
+            snowflake.style.height = `${size}px`;
+            snowflake.style.left = `${startX}px`;
+            snowflake.style.top = `-10px`;
+            snowflake.style.transition = `transform ${duration}s linear ${delay}s, opacity ${duration}s linear ${delay}s`;
+            
+            container.appendChild(snowflake);
+            
+            setTimeout(() => {
+                snowflake.style.transform = `translate(${Math.random() * 100 - 50}px, ${window.innerHeight + 20}px)`;
+                snowflake.style.opacity = '0';
+            }, 100);
+            
+            setTimeout(() => {
+                snowflake.remove();
+            }, (duration + delay) * 1000);
+        }
+
+        // Initialize
+        setInterval(createSnowflake, 300);
+        setTimeout(updateLoading, 500);
+    </script>
+</body></html>

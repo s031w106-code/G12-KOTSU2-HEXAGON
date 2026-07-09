@@ -4,7 +4,7 @@ from datetime import datetime
 # ==========================
 # データベース接続
 # ==========================
-conn = sqlite3.connect("danger_info.db")
+conn = sqlite3.connect("G12-KOTSU2-HEXAGON-main/database/danger_info.db")
 cur = conn.cursor()
 
 # ==========================

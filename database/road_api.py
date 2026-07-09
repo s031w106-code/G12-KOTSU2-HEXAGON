@@ -1,32 +1,46 @@
 import requests
 from bs4 import BeautifulSoup
 import sqlite3
+import re
+import os
+
 
 # ==========================
-# データベース接続
+# データベース作成
 # ==========================
-conn = sqlite3.connect("road_info.db")
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+db_path = os.path.join(BASE_DIR, "road_info.db")
+
+if os.path.exists(db_path):
+    os.remove(db_path)
+    print("古いデータベースを削除しました")
+
+conn = sqlite3.connect(db_path)
 cur = conn.cursor()
 
-# テーブル作成
+
 cur.execute("""
-CREATE TABLE IF NOT EXISTS road_info(
+CREATE TABLE road_info(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     regulation TEXT,
     road TEXT,
     place TEXT,
     period TEXT,
     reason TEXT,
-    note TEXT
+    note TEXT,
+    latitude REAL,
+    longitude REAL
 )
 """)
 
-# 前回取得したデータを削除（最新データだけ保持）
-cur.execute("DELETE FROM road_info")
+print("新しいデータベースを作成しました\n")
+
 
 # ==========================
-# API取得
+# HTML取得
 # ==========================
+
 url = "https://www.douro.com/info.php"
 
 headers = {
@@ -40,13 +54,17 @@ soup = BeautifulSoup(response.text, "html.parser")
 
 inputs = soup.find_all("input")
 
+
 print("道路情報を取得中...\n")
+
 
 count = 0
 
+
 # ==========================
-# 道路規制情報取得
+# 道路情報取得
 # ==========================
+
 for tag in inputs:
 
     name = tag.get("name")
@@ -57,7 +75,11 @@ for tag in inputs:
 
         soup2 = BeautifulSoup(html, "html.parser")
 
-        lines = [line.strip() for line in soup2.get_text("\n").split("\n") if line.strip()]
+        lines = [
+            line.strip()
+            for line in soup2.get_text("\n").split("\n")
+            if line.strip()
+        ]
 
         if len(lines) < 3:
             continue
@@ -69,24 +91,26 @@ for tag in inputs:
         period = ""
         reason = ""
         note = ""
+
         mode = ""
-        
+
         for line in lines:
+
             if line.startswith("期間"):
                 mode = "period"
                 period = line
-                
+
             elif line.startswith("原因"):
                 mode = "reason"
                 reason = line
-                
+
             elif line.startswith("備考"):
                 mode = "note"
                 note = line
-                
+
             elif line.startswith("問合先"):
                 mode = ""
-                
+
             else:
                 if mode == "period":
                     period += "\n" + line
@@ -95,18 +119,59 @@ for tag in inputs:
                 elif mode == "note":
                     note += "\n" + line
 
-        # データベースへ保存
-        cur.execute("""
-            INSERT INTO road_info
-            (
-                regulation,
-                road,
-                place,
-                period,
-                reason,
-                note
+
+        # ======================
+        # 緯度経度取得
+        # ======================
+
+        latitude = None
+        longitude = None
+
+        number = name.split("_")[-1]
+
+        route = soup.find(
+            "input",
+            {"name": "KISEI_ROUTE_" + number}
+        )
+
+
+        if route:
+
+            route_value = route.get("value")
+
+            result = re.search(
+                r"\(([\d\.]+),\s*([\d\.]+)\)",
+                route_value
             )
-            VALUES(?,?,?,?,?,?)
+
+            if result:
+                latitude = float(result.group(1))
+                longitude = float(result.group(2))
+
+
+        print(f"{count+1}件目")
+        print("道路:", road)
+        print("位置:", latitude, longitude)
+        print("----------------")
+
+
+        # ======================
+        # DB保存
+        # ======================
+
+        cur.execute("""
+        INSERT INTO road_info
+        (
+            regulation,
+            road,
+            place,
+            period,
+            reason,
+            note,
+            latitude,
+            longitude
+        )
+        VALUES(?,?,?,?,?,?,?,?)
         """,
         (
             regulation,
@@ -114,24 +179,24 @@ for tag in inputs:
             place,
             period,
             reason,
-            note
+            note,
+            latitude,
+            longitude
         ))
+
 
         count += 1
 
-        print(f"登録 {count}")
-        print("規制 :", regulation)
-        print("路線 :", road)
-        print("場所 :", place)
-        print("----------------------------")
 
 # ==========================
-# 保存
+# 終了
 # ==========================
+
 conn.commit()
 conn.close()
 
-print("\n=========================")
-print(f"{count}件の道路情報を保存しました。")
-print("データベース名：road_info.db")
-print("=========================")
+print()
+print("======================")
+print(f"{count}件の道路情報を保存しました")
+print("データベース: road_info.db")
+print("======================")
