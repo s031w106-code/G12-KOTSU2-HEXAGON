@@ -98,26 +98,25 @@ for tag in inputs:
 
             if line.startswith("期間"):
                 mode = "period"
-                period = line
-
+                period = line.replace("期間：", "").strip()
+                
             elif line.startswith("原因"):
                 mode = "reason"
-                reason = line
-
+                reason = line.replace("原因：", "").strip()
+                
             elif line.startswith("備考"):
                 mode = "note"
-                note = line
-
-            elif line.startswith("問合先"):
-                mode = ""
+                note = line.replace("備考：", "").strip()
 
             else:
                 if mode == "period":
-                    period += "\n" + line
+                    period += "\n" + line.strip()
+                    
                 elif mode == "reason":
-                    reason += "\n" + line
+                    reason += "\n" + line.strip()
+                    
                 elif mode == "note":
-                    note += "\n" + line
+                    note += "\n" + line.strip()
 
 
         # ======================
