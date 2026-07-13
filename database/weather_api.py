@@ -1,10 +1,12 @@
 import requests
 import sqlite3
+import os
 
 # ==========================
 # データベース接続
 # ==========================
-conn = sqlite3.connect("G12-KOTSU2-HEXAGON-main/database/weather_info.db")
+db_path = os.path.join(os.path.dirname(__file__), "weather_info.db")
+conn = sqlite3.connect(db_path)
 cur = conn.cursor()
 
 # テーブル作成

@@ -1,10 +1,12 @@
 import sqlite3
 from datetime import datetime
+import os
 
 # ==========================
 # データベース接続
 # ==========================
-conn = sqlite3.connect("G12-KOTSU2-HEXAGON-main/database/danger_info.db")
+db_path = os.path.join(os.path.dirname(__file__), "danger_info.db")
+conn = sqlite3.connect(db_path)
 cur = conn.cursor()
 
 # ==========================
