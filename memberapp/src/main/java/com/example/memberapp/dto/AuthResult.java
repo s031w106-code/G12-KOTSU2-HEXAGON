@@ -11,8 +11,4 @@ public class AuthResult {
         this.message = message;
         this.member = member;
     }
-
-    public boolean isSuccess() {
-        return success;
-    }
 }
