@@ -8,7 +8,7 @@ public class AuthServiceStub implements AuthService {
     @Override
     public AuthResult authenticate(String username, String password) {
 
-        if ("user".equals(username) && "password".equals(password)) {
+        if ("test".equals(username) && "password".equals(password)) {
             return new AuthResult(true, "ログイン成功", null);
         }
 

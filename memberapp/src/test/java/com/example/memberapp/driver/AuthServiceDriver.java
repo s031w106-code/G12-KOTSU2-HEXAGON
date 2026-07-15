@@ -13,7 +13,7 @@ public class AuthServiceDriver {
         AuthServiceImpl service = new AuthServiceImpl(repository);
 
         // ユーザーが存在しない
-        AuthResult result = service.authenticate("user", "password");
+        AuthResult result = service.authenticate("test", "password");
         System.out.println(result.success);
         System.out.println(result.message);
     }
