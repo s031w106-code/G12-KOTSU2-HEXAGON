@@ -21,6 +21,11 @@ public class MemberRegisterServiceImpl implements MemberRegisterService {
     @Override
     public CommonResult register(MemberRegisterRequest request) {
 
+        // ユーザー名未入力チェック
+        if (request.username == null || request.username.isBlank()) {
+            return new CommonResult(false, "ユーザー名を入力してください");
+        }
+
         // ユーザ名重複チェック
         if (repository.findByUsername(request.username) != null) {
             return new CommonResult(false, "ユーザ名が既に使われています");
@@ -40,7 +45,7 @@ public class MemberRegisterServiceImpl implements MemberRegisterService {
         member.setPasswordHash(request.password);
         member.setEmail(request.email);
 
-        member.setRole(Role.MEMBER);   // Role.javaの定義に合わせる
+        member.setRole(Role.MEMBER);
         member.setStatus(MemberStatus.ACTIVE);
 
         repository.save(member);
