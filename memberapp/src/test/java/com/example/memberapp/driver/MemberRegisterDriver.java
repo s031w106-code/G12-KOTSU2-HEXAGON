@@ -17,13 +17,13 @@ public class MemberRegisterDriver {
         
         // テスト用の既存会員を登録
         Member member = new Member();
-        member.setUsername("test1");
+        member.setUsername("test");
         member.setEmail("test@example.com");
 
         repository.save(member);
 
         MemberRegisterRequest request = new MemberRegisterRequest();
-        request.username = "";
+        request.username = "タロウ";
         request.name = "岩手太郎";
         request.password = "password";
         request.email = "taro@example.com";
