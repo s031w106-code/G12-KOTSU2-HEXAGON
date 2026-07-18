@@ -96,62 +96,67 @@ for tag in inputs:
 
         for line in lines:
 
+            # 期間
             if line.startswith("期間"):
                 mode = "period"
                 period = line.replace("期間：", "").strip()
-                
+
+            # 原因
             elif line.startswith("原因"):
                 mode = "reason"
                 reason = line.replace("原因：", "").strip()
-                
+
+            # 備考
             elif line.startswith("備考"):
                 mode = "note"
                 note = line.replace("備考：", "").strip()
 
+            # 問い合わせ先
+            elif line.startswith("問合先"):
+                mode = "note"
+                note += "\n\n" + line.strip()
+
+            # その他の行
             else:
                 if mode == "period":
                     period += "\n" + line.strip()
-                    
+
                 elif mode == "reason":
                     reason += "\n" + line.strip()
-                    
+
                 elif mode == "note":
                     note += "\n" + line.strip()
 
 
+                    
         # ======================
         # 緯度経度取得
         # ======================
-
+             
         latitude = None
         longitude = None
-
-        number = name.split("_")[-1]
-
-        route = soup.find(
-            "input",
-            {"name": "KISEI_ROUTE_" + number}
-        )
-
-
+            
+        route_name = name.replace("ICON_HTML", "KISEI_ROUTE")
+        route = soup.find("input", {"name": route_name})
+            
         if route:
-
-            route_value = route.get("value")
-
-            result = re.search(
-                r"\(([\d\.]+),\s*([\d\.]+)\)",
+            route_value = route.get("value", "")
+                
+            # 最初の座標を取得
+            match = re.search(
+                r"\(\s*([-\d\.]+)\s*,\s*([-\d\.]+)\s*\)",
                 route_value
-            )
-
-            if result:
-                latitude = float(result.group(1))
-                longitude = float(result.group(2))
-
-
-        print(f"{count+1}件目")
-        print("道路:", road)
-        print("位置:", latitude, longitude)
-        print("----------------")
+                )
+                
+        if match:
+            latitude = float(match.group(1))
+            longitude = float(match.group(2))
+                
+            print(f"{count+1}件目")
+            print("HTML名 :", name)
+            print("座標名 :", route_name)
+            print("位置 :", latitude, longitude)
+            print("----------------")
 
 
         # ======================

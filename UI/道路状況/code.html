@@ -316,11 +316,10 @@ fetch("http://localhost:8080/road")
             <b>${road.roadName}</b><br>
             場所：${road.place}<br>
             規制：${road.regulation}<br>
-            期間：${road.period}<br>
-            理由：${road.reason}<br>
-            備考：${road.note}
+            期間：${(road.period || "").replace(/\n/g, "<br>")}<br>
+            理由：${(road.reason || "").replace(/\n/g, "<br>")}<br>
+            備考：${(road.note || "").replace(/\n/g, "<br>")}<br>
             `);
-
         });
 
     })
