@@ -247,10 +247,38 @@ fetch("http://localhost:8080/road")
 
 
         // 道路位置にマーカーを追加する
-        L.marker([
-            road.latitude,
-            road.longitude
-        ])
+        let color = "blue";
+
+        if (road.regulation.includes("全面通行止")) {
+            color = "red";
+        }
+        else if (road.regulation.includes("時間帯通行止")) {
+            color = "orange";
+        }
+        else if (road.regulation.includes("夜間通行止")) {
+            color = "yellow";
+        }
+        else if (
+            road.regulation.includes("車線減少") ||
+            road.regulation.includes("幅員減少")
+        ) {
+            color = "green";
+        }
+        else if (road.regulation.includes("大型車")) {
+            color = "purple";
+        }
+
+        L.circleMarker(
+            [road.latitude, road.longitude],
+            {
+                radius: 8,
+                color: color,
+                fillColor: color,
+                fillOpacity: 1,
+                weight: 2
+            }
+        )
+
 
         // 地図へ追加する
         .addTo(map)
@@ -334,6 +362,44 @@ fetch("http://localhost:8080/road")
         );
 
     });
+
+    // ==========================
+    //  凡例
+    // ==========================
+    const legend = L.control({ position: "bottomright" });
+    // 左下なら "bottomleft"
+    // 右上なら "topright"
+    // 左上なら "topleft"
+
+    legend.onAdd = function () {
+
+        const div = L.DomUtil.create("div");
+        div.style.marginBottom = "90px";
+
+    div.innerHTML = `
+    <div style="
+        background: white;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        font-size: 14px;
+        line-height: 1.8;
+    ">
+        <b>交通規制</b><br>
+        🔴 全面通行止<br>
+        🟠 時間帯通行止<br>
+        🟡 夜間通行止<br>
+        🟢 車線減少<br>
+        🟣 大型車通行止<br>
+        🔵 その他
+    </div>
+    `;
+
+    return div;
+};
+
+legend.addTo(map);
 
 
 });
