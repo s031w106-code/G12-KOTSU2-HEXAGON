@@ -34,9 +34,11 @@ rows = cur.fetchall()
 
 print("\n========================")
 
+# 道路情報がない場合
 if len(rows) == 0:
     print("該当する道路情報はありません。")
 
+# 道路情報がある場合
 else:
     print(f"検索結果：{len(rows)}件\n")
 
