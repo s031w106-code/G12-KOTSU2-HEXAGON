@@ -44,6 +44,10 @@ print("天気情報を取得中...\n")
 
 count = 0
 
+# ==========================
+# データベース作成
+# ==========================
+
 for i in range(len(weather_areas)):
 
     area = weather_areas[i]
@@ -74,6 +78,10 @@ for i in range(len(weather_areas)):
     ))
 
     count += 1
+
+# ==========================
+# コンソールに出力
+# ==========================
 
     print(f"登録 {count}")
     print("発表日時 :", report_datetime)
